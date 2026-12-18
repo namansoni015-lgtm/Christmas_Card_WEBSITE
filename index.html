@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Wishes | Magical Greetings</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --red: #a8172e;
+    --dark-red: #650d1c;
+    --green: #123c2b;
+    --gold: #f6d77a;
+    --cream: #fff8e8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    background:
+        radial-gradient(ellipse at top, #28543c 0%, transparent 55%),
+        linear-gradient(135deg, #071b14, #102b20 55%, #06130e);
+    color: white;
+    overflow-x: hidden;
+    padding: 55px 18px;
+}
+
+/* Background decoration */
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.09);
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.glow-one {
+    top: 5%;
+    left: -150px;
+}
+
+.glow-two {
+    bottom: 0;
+    right: -150px;
+}
+
+/* Christmas lights */
+
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 32px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 10;
+}
+
+.light {
+    width: 10px;
+    height: 15px;
+    border-radius: 50%;
+    animation: twinkle 1.8s infinite alternate;
+}
+
+.light:nth-child(4n+1) {
+    background: #ff3434;
+    box-shadow: 0 0 15px #ff3434;
+}
+
+.light:nth-child(4n+2) {
+    background: #42ff85;
+    box-shadow: 0 0 15px #42ff85;
+    animation-delay: .4s;
+}
+
+.light:nth-child(4n+3) {
+    background: #ffe77c;
+    box-shadow: 0 0 15px #ffe77c;
+    animation-delay: .8s;
+}
+
+.light:nth-child(4n+4) {
+    background: #55bfff;
+    box-shadow: 0 0 15px #55bfff;
+    animation-delay: 1.2s;
+}
+
+@keyframes twinkle {
+    from { opacity: .35; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+/* Snowfall */
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+    }
+    100% {
+        transform: translate3d(45px, 110vh, 0) rotate(360deg);
+    }
+}
+
+/* Main layout */
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading .icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.heading h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(42px, 7vw, 65px);
+    color: var(--gold);
+    font-weight: 400;
+    text-shadow: 0 0 20px rgba(246, 215, 122, .4);
+}
+
+.heading p {
+    color: #d5e3d9;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+/* Card */
+
+.card-wrapper {
+    perspective: 1200px;
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    width: 100%;
+    max-width: 570px;
+    min-height: 470px;
+    padding: 42px 35px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    border: 2px solid var(--gold);
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at top, rgba(255,255,255,.12), transparent 45%),
+        linear-gradient(145deg, #bb2439, #7e1025 65%, #4b0a19);
+    box-shadow:
+        0 20px 65px rgba(0,0,0,.45),
+        0 0 30px rgba(246,215,122,.18),
+        inset 0 0 30px rgba(255,255,255,.07);
+    transition: transform .4s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(246,215,122,.5);
+    border-radius: 16px;
+    pointer-events: none;
+}
+
+.card-content {
+    position: relative;
+    z-index: 2;
+}
+
+.tree {
+    font-size: 75px;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,.3));
+    animation: treeGlow 3s infinite alternate;
+}
+
+@keyframes treeGlow {
+    from { transform: translateY(0); }
+    to { transform: translateY(-7px); }
+}
+
+.card-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 8vw, 65px);
+    color: var(--gold);
+    margin-top: 8px;
+    text-shadow: 0 0 18px rgba(246,215,122,.4);
+}
+
+.divider {
+    width: 110px;
+    height: 2px;
+    margin: 20px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.card-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 9vw, 65px);
+    color: white;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 15px rgba(255,255,255,.45);
+}
+
+.card-message {
+    max-width: 430px;
+    margin: 20px auto;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--cream);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.decorations {
+    font-size: 28px;
+    margin-top: 20px;
+}
+
+.signature {
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+/* Creator panel */
+
+.editor {
+    max-width: 570px;
+    margin: 35px auto 0;
+    padding: 28px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.17);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+}
+
+.editor h2 {
+    color: var(--gold);
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.editor .subtitle {
+    color: #bdcfc4;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 9px;
+    font-weight: 600;
+    color: #f6e4ae;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid rgba(246,215,122,.3);
+    border-radius: 10px;
+    background: rgba(0,0,0,.23);
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .3s;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #aebbb3;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(246,215,122,.15);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 105px;
+}
+
+/* Buttons */
+
+.button {
+    width: 100%;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.generate {
+    background: linear-gradient(135deg, #f7df91, #c99b38);
+    color: #38260b;
+    box-shadow: 0 5px 20px rgba(212,175,55,.2);
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+.share-area {
+    display: none;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.share-area p {
+    font-size: 13px;
+    color: #d8e5dc;
+    margin-bottom: 12px;
+}
+
+.link-box {
+    display: flex;
+    gap: 8px;
+}
+
+.link-box input {
+    min-width: 0;
+    font-size: 12px;
+}
+
+.copy-button {
+    width: 90px;
+    flex-shrink: 0;
+    background: #e8c76b;
+    color: #2e240e;
+}
+
+.whatsapp {
+    margin-top: 12px;
+    background: #168b50;
+    color: white;
+}
+
+.new-card {
+    margin-top: 12px;
+    background: rgba(255,255,255,.12);
+    color: white;
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    font-size: 12px;
+    color: #aabbb0;
+}
+
+.footer span {
+    color: var(--gold);
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 55px 13px 30px;
+    }
+
+    .card {
+        padding: 38px 23px;
+        min-height: 430px;
+    }
+
+    .editor {
+        padding: 22px 17px;
+    }
+
+    .heading p {
+        letter-spacing: 1px;
+        font-size: 11px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<div class="lights" id="lights"></div>
+
+<div class="container">
+
+    <header class="heading">
+        <div class="icon">🎄</div>
+        <h1>Magical Christmas</h1>
+        <p>A LITTLE MAGIC, A LOT OF LOVE</p>
+    </header>
+
+    <!-- CHRISTMAS CARD -->
+
+    <div class="card-wrapper">
+        <div class="card" id="card">
+            <div class="card-content">
+
+                <div class="tree">🎄</div>
+
+                <h2 class="card-title">Merry Christmas</h2>
+
+                <div class="divider"></div>
+
+                <div class="card-name" id="displayName">
+                    Your Name
+                </div>
+
+                <div class="decorations">
+                    ❄️ &nbsp; 🎁 &nbsp; ❄️
+                </div>
+
+                <p class="card-message" id="displayMessage">
+                    May your Christmas be filled with happiness,
+                    warmth, love and beautiful memories.
+                </p>
+
+                <div class="divider"></div>
+
+                <div class="signature">
+                    With Warm Wishes ❤️
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CREATOR PANEL -->
+
+    <section class="editor" id="editor">
+
+        <h2>✨ Create Your Christmas Card</h2>
+
+        <p class="subtitle">
+            Personalize your greeting and share the magic!
+        </p>
+
+        <div class="input-group">
+            <label for="nameInput">Recipient's Name</label>
+            <input
+                type="text"
+                id="nameInput"
+                placeholder="Enter client's name..."
+                maxlength="40"
+            >
+        </div>
+
+        <div class="input-group">
+            <label for="messageInput">Your Personal Message</label>
+            <textarea
+                id="messageInput"
+                placeholder="Write a beautiful Christmas message..."
+                maxlength="500"
+            ></textarea>
+        </div>
+
+        <button class="button generate" id="generateBtn">
+            🎁 Generate Christmas Link
+        </button>
+
+        <div class="share-area" id="shareArea">
+
+            <p>🎉 Your personalized card link is ready!</p>
+
+            <div class="link-box">
+                <input type="text" id="shareLink" readonly>
+                <button class="button copy-button" id="copyBtn">
+                    Copy
+                </button>
+            </div>
+
+            <button class="button whatsapp" id="whatsappBtn">
+                WhatsApp Share ↗
+            </button>
+
+            <button class="button new-card" id="newBtn">
+                Create Another Card
+            </button>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        Made with <span>❤️</span> and Christmas Magic
+    </footer>
+
+</div>
+
+<script>
+
+// --------------------------------
+// CHRISTMAS LIGHTS
+// --------------------------------
+
+const lights = document.getElementById("lights");
+
+for (let i = 0; i < 35; i++) {
+    const light = document.createElement("div");
+    light.className = "light";
+    lights.appendChild(light);
+}
+
+// --------------------------------
+// SNOWFALL
+// --------------------------------
+
+const snowSymbols = ["❄", "❅", "❆"];
+
+for (let i = 0; i < 45; i++) {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snowflake";
+    snow.textContent =
+        snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (8 + Math.random() * 15) + "px";
+    snow.style.opacity = 0.3 + Math.random() * 0.7;
+    snow.style.animationDuration = (7 + Math.random() * 10) + "s";
+    snow.style.animationDelay = (-Math.random() * 15) + "s";
+
+    document.body.appendChild(snow);
+}
+
+// --------------------------------
+// ELEMENTS
+// --------------------------------
+
+const nameInput = document.getElementById("nameInput");
+const messageInput = document.getElementById("messageInput");
+
+const displayName = document.getElementById("displayName");
+const displayMessage = document.getElementById("displayMessage");
+
+const editor = document.getElementById("editor");
+const shareArea = document.getElementById("shareArea");
+const shareLink = document.getElementById("shareLink");
+
+// --------------------------------
+// LIVE PREVIEW
+// --------------------------------
+
+nameInput.addEventListener("input", () => {
+    displayName.textContent = nameInput.value.trim() || "Your Name";
+});
+
+messageInput.addEventListener("input", () => {
+    displayMessage.textContent =
+        messageInput.value.trim() ||
+        "May your Christmas be filled with happiness, warmth, love and beautiful memories.";
+});
+
+// --------------------------------
+// GENERATE PERSONAL LINK
+// --------------------------------
+
+document.getElementById("generateBtn").addEventListener("click", () => {
+
+    const name = nameInput.value.trim();
+    const message = messageInput.value.trim();
+
+    if (!name) {
+        alert("Please enter the recipient's name!");
+        nameInput.focus();
+        return;
+    }
+
+    if (!message) {
+        alert("Please enter your Christmas message!");
+        messageInput.focus();
+        return;
+    }
+
+    // Create a unique URL using name and message
+
+    const url = new URL(window.location.href);
+
+    url.search = "";
+
+    url.searchParams.set("to", name);
+    url.searchParams.set("msg", message);
+
+    const finalLink = url.toString();
+
+    shareLink.value = finalLink;
+
+    shareArea.style.display = "block";
+
+    shareArea.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
+
+// --------------------------------
+// COPY SHARE LINK
+// --------------------------------
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+
+    try {
+
+        await navigator.clipboard.writeText(shareLink.value);
+
+        document.getElementById("copyBtn").textContent = "Copied! ✓";
+
+    } catch (error) {
+
+        shareLink.select();
+        document.execCommand("copy");
+
+        document.getElementById("copyBtn").textContent = "Copied! ✓";
+    }
+
+});
+
+// --------------------------------
+// WHATSAPP SHARE
+// --------------------------------
+
+document.getElementById("whatsappBtn").addEventListener("click", () => {
+
+    const name = nameInput.value.trim();
+
+    const text =
+        `🎄 Merry Christmas ${name}!\n\n` +
+        `I have created a special Christmas greeting for you. ` +
+        `Open your personalized card here:\n\n` +
+        shareLink.value;
+
+    const whatsappURL =
+        "https://wa.me/?text=" + encodeURIComponent(text);
+
+    window.open(whatsappURL, "_blank");
+
+});
+
+// --------------------------------
+// CREATE ANOTHER CARD
+// --------------------------------
+
+document.getElementById("newBtn").addEventListener("click", () => {
+
+    window.location.href = window.location.pathname;
+
+});
+
+// --------------------------------
+// RECIPIENT VIEW
+// --------------------------------
+
+const params = new URLSearchParams(window.location.search);
+
+const recipientName = params.get("to");
+const recipientMessage = params.get("msg");
+
+if (recipientName !== null && recipientMessage !== null) {
+
+    displayName.textContent = recipientName;
+    displayMessage.textContent = recipientMessage;
+
+    // Hide editing panel for the recipient
+
+    editor.style.display = "none";
+
+    // Update page title
+
+    document.title = "Merry Christmas " + recipientName + "!";
+
+    // Show only the personalized greeting
+
+    document.querySelector(".heading").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
